@@ -1,13 +1,5 @@
-import { useMemo } from "react"
-import { Fragment } from "react"
-import Guitar from "./Guitar"
+export default function Header({cart, removeFromCart, increaseQuantity, decreaseQuantity, clearCart, isEmpty, cartTotal}){
 
-export default function Header({cart, removeFromCart, increaseQuantity, decreaseQuantity, clearCart}){
-
-    //State Derivado
-    const isEmpty = useMemo ( () => cart.legth === 0, [cart]) 
-    const cartTotal = useMemo ( () => cart.reduce( (total, item)=> total + (item.quantity * item.price), 0), [cart]) 
-    
     return (
     <header className="py-5 header">
         <div className="container-xl">
